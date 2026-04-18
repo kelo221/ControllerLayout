@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controller Layout</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <canvas id="app" aria-label="3D controller preview"></canvas>
+
+      <div id="ui" class="ui-layer">
+        <header class="toolbar">
+          <div class="toolbar-group view-switch" role="group" aria-label="View switch">
+            <button id="front-view-button" class="toolbar-button" type="button">
+              Front
+            </button>
+            <button id="back-view-button" class="toolbar-button" type="button">
+              Back
+            </button>
+          </div>
+
+          <div class="toolbar-group">
+            <button id="export-button" class="toolbar-button" type="button">
+              Export JSON
+            </button>
+            <button id="import-button" class="toolbar-button" type="button">
+              Import JSON
+            </button>
+            <button
+              id="clear-all-button"
+              class="toolbar-button toolbar-button--danger"
+              type="button"
+            >
+              Clear All
+            </button>
+            <input
+              id="import-input"
+              class="visually-hidden"
+              type="file"
+              accept=".json,.inputactions,application/json"
+            />
+          </div>
+        </header>
+
+        <div id="message-banner" class="message-banner" aria-live="polite"></div>
+        <svg id="leader-lines" class="leader-lines" aria-hidden="true"></svg>
+        <div id="callouts" class="callouts"></div>
+        <div class="scene-credit">
+          DualShock 4 PlayStation Controller - shaielwolf (CC Attribution)
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
